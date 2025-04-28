@@ -12,7 +12,7 @@
 - docker / docker-compose コマンドが使用可能であること
 - `.env` ファイルがプロジェクトルートに存在すること
 
-## 2. Docker関連のディレクトリ構成
+## 2. Dockerのディレクトリ構成
 
 ```
 KUM_Project/
