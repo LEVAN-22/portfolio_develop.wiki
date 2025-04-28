@@ -13,6 +13,7 @@
 - `.env` ファイルがプロジェクトルートに存在すること
 
 ## Docker関連のディレクトリ構成
+
 ```
 KUM_Project/
     ├─ docker/
@@ -24,11 +25,20 @@ KUM_Project/
     │   └── stubs/  
     │         └── // 6ファイルの参考テンプレが格納
     ├── .env
+    ├── .gitignore
     ├── docker-compose.yml
-    └── package.json
+    ├── package-lock.json
+    ├── package.json
+    └── vite.config.js
 ```
 
 ## 基本操作
+
+### イメージの再ビルド
+依存関係やソースの変更がある場合に使用します。
+```bash
+docker compose build --no-cache
+```
 
 ### コンテナの起動
 バックグラウンドで**すべてのサービス**が起動します。
@@ -63,19 +73,15 @@ docker compose ps -a
 docker compose logs -f
 ```
 
-### イメージの再ビルド
-依存関係やソースの変更がある場合に使用します。
-```bash
-docker compose build --no-cache
-```
-
 ## トラブルシューティング
+
 問題 | 対応方法
 -- | --
 コンテナが起動しない | docker compose logs でエラー確認
 ポートにアクセスできない | docker ps でポート公開確認
 
 ## 定期的なメンテナンス
+
 ### 未使用コンテナやキャッシュの削除
 ```bash
 docker system prune -f
@@ -88,4 +94,5 @@ docker image prune -f
 ```
 
 ## 参考
+
 Docker公式ドキュメント
