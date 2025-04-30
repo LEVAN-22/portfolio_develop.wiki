@@ -131,6 +131,23 @@ docker image prune -f
 コンテナの定義だ。
 </details>
 
+## 3. テスト方法
+参考PR: #321
+<details>
+<summary>docker-compose.yml について</summary>
+コンテナの定義だ。
+</details>
+
+<details>
+<summary>Dockerfile について</summary>
+コンテナの定義だ。
+</details>
+
+<details>
+<summary>php.ini について</summary>
+コンテナの定義だ。
+</details>
+
 # 参考資料
 
 [正式のDockerドキュメント（日本語版）](https://docs.docker.jp/)
