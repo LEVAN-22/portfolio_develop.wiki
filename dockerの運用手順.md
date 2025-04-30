@@ -31,11 +31,13 @@ KUM_Project/
 ```
 
 ## 3. 基本操作
+よく使用するコマンドのみを以下に記載しています。<br>
+より詳細な`オプション指定`や`別のコマンド`を使用したい場合は、[コマンドライン](https://docs.docker.jp/engine/reference/index.html)より参照してください。
 
 ### イメージの再ビルド
 依存関係やソースの変更がある場合に使用します。
 ```bash
-docker compose build --no-cache
+docker compose build --no-cache <サービス名>
 ```
 
 ### コンテナの起動
@@ -50,6 +52,7 @@ docker compose down
 ```
 
 ### コンテナへの接続
+コンテナが**起動している場合のみ**実行できます。
 ```bash
 docker compose exec <サービス名> bash
 ```
@@ -60,7 +63,7 @@ docker compose ps -a
 ```
 
 ### ログの確認
-サービスごとにログを絞るには`docker compose logs -f サービス名`
+サービスごとにログを絞るには`docker compose logs -f <サービス名>`
 ```bash
 docker compose logs -f
 ```
@@ -91,6 +94,6 @@ docker system prune -f
 docker image prune -f
 ```
 
-# 参考
+# 参考資料
 
-Docker公式ドキュメント
+[正式のDockerドキュメント（日本語版）](https://docs.docker.jp/)
