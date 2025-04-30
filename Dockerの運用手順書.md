@@ -136,7 +136,7 @@ docker image prune -f
 </details>
 
 ## 3. テスト方法
-場合によっては、全体に影響を及ぼすほどの重要な環境改善のため、念入りに動作テストを行う必要があります。<br>
+場合によっては、全体に影響を及ぼすほどの重要な環境改善のため、念入りに動作テストを行う必要があります。<br><br>
 参考: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)
 
 <br>
