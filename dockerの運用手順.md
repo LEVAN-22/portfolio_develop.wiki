@@ -6,13 +6,11 @@
 ## 1. 環境前提
 
 - OS：Windows (WSL2) / Linux
-- Docker Desktop（またはDocker Engine）がインストールされていること
-- Docker：バージョン 24.x 以上
-- Docker Compose：v2.x 系（`docker compose` コマンド利用）
-- docker / docker-compose コマンドが使用可能であること
+- [バックエンド環境構築](https://docs.google.com/presentation/d/14ivMPME3GkslqVF-Bg3fvmO90_QerVaRONz6hrqz8Vo/edit?slide=id.p#slide=id.p) を踏んでいること
+- Docker Desktopがインストールされていること
 - `.env` ファイルがプロジェクトルートに存在すること
 
-## 2. Dockerのディレクトリ構成
+## 2. Dockerに関するディレクトリ構成
 
 ```
 KUM_Project/
@@ -51,12 +49,6 @@ docker compose up -d
 docker compose down
 ```
 
-### コンテナの再起動
-設定を変更した場合や、軽微な不具合の解消などに使用します。
-```bash
-docker compose restart
-```
-
 ### コンテナへの接続
 ```bash
 docker compose exec <サービス名> bash
@@ -71,6 +63,12 @@ docker compose ps -a
 サービスごとにログを絞るには`docker compose logs -f サービス名`
 ```bash
 docker compose logs -f
+```
+
+### コンテナの再起動
+設定を変更した場合や、軽微な不具合の解消などに使用します。
+```bash
+docker compose restart
 ```
 
 ## 4. トラブルシューティング
