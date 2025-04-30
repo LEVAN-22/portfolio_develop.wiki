@@ -9,10 +9,18 @@
 
 - OS：Windows (WSL2) / Linux
 - [バックエンド環境構築](https://docs.google.com/presentation/d/14ivMPME3GkslqVF-Bg3fvmO90_QerVaRONz6hrqz8Vo/edit?slide=id.p#slide=id.p) を踏んでいること
-- Docker Desktopがインストールされていること
+- `docker`コマンドを実行する際は `/KUM_Reserve_API/KUM_Project` ディレクトリに移動すること
 - `.env` ファイルがプロジェクトルートに存在すること
+<br>
 
-## 2. Dockerに関するディレクトリ構成
+## 2. 本プロジェクトのWebアプリ
+バックエンド側が作ったWebアプリは以下の**管理者画面**のみです。<br>
+`laravelコンテナ`を起動することでアクセスできます。
+
+- 管理者画面（[こちら](http://localhost/manage/reserve)）
+<br>
+
+## 3. Dockerに関するディレクトリ構成
 
 ```
 KUM_Project/
@@ -32,7 +40,7 @@ KUM_Project/
     └── vite.config.js
 ```
 
-## 3. 基本操作
+## 4. 基本操作
 よく使用するコマンドのみを以下に記載しています。<br>
 より詳細な`オプション指定`や`別のコマンド`を使用したい場合は、[コマンドライン](https://docs.docker.jp/engine/reference/index.html)より参照してください。
 
@@ -75,8 +83,9 @@ docker compose logs -f
 ```bash
 docker compose restart
 ```
+<br>
 
-## 4. トラブルシューティング
+## 5. トラブルシューティング
 <details>
 <summary>コンテナが起動しない</summary>
 <br>
@@ -88,21 +97,7 @@ docker compose restart
 <br>
 対応方法： docker ps でポート公開確認
 </details>
-
-## 5. 定期的なメンテナンス
-<details>
-<summary>未使用コンテナやキャッシュの削除</summary>
 <br>
-docker system prune -f
-</details>
- 
-<details>
-<summary>イメージのクリーンアップ</summary>
-<br>
-不要な削除を防ぐため、プロジェクト外のものが影響を受けないよう注意
-<br>
-docker image prune -f
-</details>
 
 # Dockerファイルの操作について
 
@@ -139,6 +134,7 @@ php.ini は、PHPの動作に関する設定を定義する構成ファイルで
 この php.ini の設定は、主に大容量ファイルのアップロード対応とCLI環境でのPHP実行パフォーマンス向上を目的としています。<br>
 また、変数の解決順序を明示することで、意図しない動作を防ぐ目的もあります。
 </details>
+<br>
 
 ## 2. 編集するファイル群
 
@@ -171,8 +167,7 @@ Docker環境を構築・変更・追加する際に、主に編集対象とな�
 - 使用するPHPバージョンやNode.jsバージョンの変更
 - 新たなLinuxパッケージやPHP拡張のインストール
 - ユーザー権限や起動コマンドの変更
-
----
+<br>
 
 ## 3. テスト方法
 Docker環境の変更・追加にあたり、全体に影響を及ぼす可能性があるため、念入りに動作テストを行う必要があります。<br>
@@ -186,7 +181,7 @@ Docker環境の変更・追加にあたり、全体に影響を及ぼす可能�
 2. **管理者画面での操作**（臨時のQRコード生成、ID検索、メールの再送信）
 <br>
 
-動作確認の例: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)<br><br>
+動作テストの例: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)<br><br>
 
 # 参考資料
 
