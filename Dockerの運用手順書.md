@@ -99,7 +99,7 @@ docker image prune -f
 
 # Dockerファイルの操作について
 
-## 各ファイルの役割
+## 1. 各ファイルの役割
 <details>
 <summary>docker-compose.yml について</summary>
 コンテナの定義だ。
@@ -115,7 +115,21 @@ docker image prune -f
 コンテナの定義だ。
 </details>
 
-## 定義の仕方
+## 2. 定義の仕方
+<details>
+<summary>docker-compose.yml について</summary>
+コンテナの定義だ。
+</details>
+
+<details>
+<summary>Dockerfile について</summary>
+コンテナの定義だ。
+</details>
+
+<details>
+<summary>php.ini について</summary>
+コンテナの定義だ。
+</details>
 
 # 参考資料
 
