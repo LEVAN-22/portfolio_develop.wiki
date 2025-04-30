@@ -148,19 +148,15 @@ docker image prune -f
 <br>
 
 <details>
-<summary>docker-compose.yml について</summary>
+<summary>バッチ処理</summary>
 コンテナの定義だ。
 </details>
 
 <details>
-<summary>Dockerfile について</summary>
+<summary>管理者画面</summary>
 コンテナの定義だ。
 </details>
 
-<details>
-<summary>php.ini について</summary>
-コンテナの定義だ。
-</details>
 
 # 参考資料
 
