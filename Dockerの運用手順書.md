@@ -82,21 +82,38 @@ docker compose restart
 ポートにアクセスできない | docker ps でポート公開確認
 
 ## 5. 定期的なメンテナンス
-
-### 未使用コンテナやキャッシュの削除
+<details>
+<summary>未使用コンテナやキャッシュの削除</summary>
 ```bash
 docker system prune -f
 ```
-
-### イメージのクリーンアップ
+</details>
+ 
+<details>
+<summary>イメージのクリーンアップ</summary>
 不要な削除を防ぐため、プロジェクト外のものが影響を受けないよう注意
 ```bash
 docker image prune -f
 ```
+</details>
 
 # Dockerファイル関連の操作について
 
 ## 各ファイルの役割
+<details>
+<summary>docker-compose.yml について</summary>
+コンテナの定義だ。
+</details>
+
+<details>
+<summary>Dockerfile について</summary>
+コンテナの定義だ。
+</details>
+
+<details>
+<summary>php.ini について</summary>
+コンテナの定義だ。
+</details>
 
 ## 定義の仕方
 
