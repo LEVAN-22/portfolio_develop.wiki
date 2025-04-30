@@ -180,7 +180,7 @@ Docker環境の変更・追加にあたり、全体に影響を及ぼす可能�
 
 主に下記2つの機能を使った動作確認をお願いします。
 
-2025年 5月1日時点での大機能まとめ：
+`2025年 5月1日`時点での大機能まとめ：
 1. **バッチ処理**（APIで予約取得、ステータス判定、QRコード生成、メールの送信）
 
 2. **管理者画面での操作**（臨時のQRコード生成、ID検索、メールの再送信）
@@ -192,4 +192,4 @@ Docker環境の変更・追加にあたり、全体に影響を及ぼす可能�
 
 正式のDockerドキュメント（[日本語版](https://docs.docker.jp/)）<br>
 <br>
-Dockerfileの書き方
+Dockerfileの書き方（[こちら](https://docs.docker.jp/develop/develop-images/dockerfile_best-practices.html)）
