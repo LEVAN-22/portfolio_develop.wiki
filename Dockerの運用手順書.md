@@ -177,14 +177,18 @@ Docker環境を構築・変更・追加する際に主に編集対象となる�
 ## 3. テスト方法
 Docker環境の変更・追加にあたり、全体に影響を及ぼす可能性があるため、念入りに動作テストを行う必要があります。<br>
 <br>
-参考: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)
-<br>
+
+主に下記2つの機能を使った動作確認をお願いします。
 
 2025年 5月1日時点での大機能まとめ：
 1. バッチ処理（APIで予約取得、ステータス判定、QRコード生成、メールの送信）
-2. 管理者画面での操作（ID検索、メールの再送信）
+2. 管理者画面での操作（臨時のQRコード生成、ID検索、メールの再送信）
 <br>
+
+参考: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)
 
 # 参考資料
 
-1. 正式のDockerドキュメント（[日本語版](https://docs.docker.jp/)）
+正式のDockerドキュメント（[日本語版](https://docs.docker.jp/)）<br>
+<br>
+Dockerfileの書き方
