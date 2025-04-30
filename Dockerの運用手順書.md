@@ -79,28 +79,29 @@ docker compose restart
 ## 4. トラブルシューティング
 <details>
 <summary>コンテナが起動しない</summary>
+<br>
 対応方法： docker compose logs でエラー確認
 </details>
 
 <details>
 <summary>ポートにアクセスできない</summary>
+<br>
 対応方法： docker ps でポート公開確認
 </details>
 
 ## 5. 定期的なメンテナンス
 <details>
 <summary>未使用コンテナやキャッシュの削除</summary>
-```bash
+<br>
 docker system prune -f
-```
 </details>
  
 <details>
 <summary>イメージのクリーンアップ</summary>
+<br>
 不要な削除を防ぐため、プロジェクト外のものが影響を受けないよう注意
-```bash
+<br>
 docker image prune -f
-```
 </details>
 
 # Dockerファイルの操作について
@@ -108,32 +109,38 @@ docker image prune -f
 ## 1. 各ファイルの役割
 <details>
 <summary>docker-compose.yml について</summary>
+<br>
 コンテナの定義だ。
 </details>
 
 <details>
 <summary>Dockerfile について</summary>
+<br>
 コンテナの定義だ。
 </details>
 
 <details>
 <summary>php.ini について</summary>
+<br>
 コンテナの定義だ。
 </details>
 
 ## 2. 定義の仕方
 <details>
 <summary>docker-compose.yml について</summary>
+<br>
 コンテナの定義だ。
 </details>
 
 <details>
 <summary>Dockerfile について</summary>
+<br>
 コンテナの定義だ。
 </details>
 
 <details>
 <summary>php.ini について</summary>
+<br>
 コンテナの定義だ。
 </details>
 
@@ -151,14 +158,15 @@ docker image prune -f
 
 <details>
 <summary>バッチ処理</summary>
+<br>
 コンテナの定義だ。
 </details>
 
 <details>
 <summary>管理者画面</summary>
+<br>
 コンテナの定義だ。
 </details>
-
 
 # 参考資料
 
