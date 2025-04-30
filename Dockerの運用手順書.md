@@ -127,33 +127,32 @@ docker image prune -f
 
 ## 2. 定義の仕方
 <details>
-<summary>docker-compose.yml について</summary>
+<summary>docker-compose.yml</summary>
 <br>
 コンテナの定義だ。
 </details>
 
 <details>
-<summary>Dockerfile について</summary>
+<summary>Dockerfile</summary>
 <br>
 コンテナの定義だ。
 </details>
 
 <details>
-<summary>php.ini について</summary>
+<summary>php.ini</summary>
 <br>
 コンテナの定義だ。
 </details>
 
 ## 3. テスト方法
-場合によっては、全体に影響を及ぼすほどの重要な環境改善のため、念入りに動作テストを行う必要があります。<br><br>
+場合によっては、全体に影響を及ぼすほどの重要な環境改善のため、念入りに動作テストを行う必要があります。<br>
+<br>
 参考: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)
-
 <br>
 
 2025年 5月1日時点での大機能まとめ：
 1. バッチ処理（APIで予約取得、ステータス判定、QRコード生成、メールの送信）
 2. 管理者画面での操作（ID検索、メールの再送信）
-
 <br>
 
 <details>
