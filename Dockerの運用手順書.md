@@ -115,6 +115,7 @@ docker image prune -f
 コンテナの定義だ。
 </details>
 
+<br>
 ## 定義の仕方
 
 # 参考資料
