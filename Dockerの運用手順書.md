@@ -47,7 +47,7 @@ KUM_Project/
 ### イメージの再ビルド
 依存関係やソースの変更がある場合に使用します。
 ```bash
-docker compose build --no-cache <サービス名>
+docker compose build <サービス名>
 ```
 
 ### コンテナの起動
@@ -89,13 +89,59 @@ docker compose restart
 <details>
 <summary>コンテナが起動しない</summary>
 <br>
-対応方法： docker compose logs でエラー確認
+対応方法：<br>
+
+<br>
+① コンテナのステータスを確認する：　docker ps -a<br>
+<br>
+　　STATUS が Exited になっている場合、コンテナはすぐに停止しています。<br>
+　　STATUS が Created のままの場合、起動プロセスに問題があります。<br>
+<br>
+② ログでエラー確認する：　docker compose logs <対象のサービス名><br>
+<br>
+③ Dockerfile / docker-compose.yml を確認する：<br>
+<br>
+　　起動コマンド (CMD や entrypoint) に誤りがないか確認する。<br>
+　　必要なポートが適切に設定されているか確認する。<br>
+<br>
+④ ボリュームやネットワークの問題を確認する：<br>
+<br>
+　　永続化ストレージにアクセスできているか確認する。<br>
+　　使用しているネットワークが正しいか確認する。<br>
+<br>
+⑤ イメージを再ビルドしてみる：　docker-compose build --no-cache<br>
+<br>
+　　ビルドが完了したらコンテナを起動：　docker-compose up<br>
+<br>
 </details>
 
 <details>
 <summary>ポートにアクセスできない</summary>
 <br>
-対応方法： docker ps でポート公開確認
+対応方法：<br>
+<br>
+① コンテナが該当ポートを公開しているか確認する：　docker ps<br>
+<img src="https://github.com/user-attachments/assets/0fa3f27c-f45a-41d6-9a1e-1b8c06a7430a" alt="complete" width="800"/>
+<br>
+　　対象のコンテナが、赤枠のような記載があるか確認する。<br>
+<br>
+② docker-compose.yml で対象コンテナのポート指定を確認する：<br>
+<br>
+　　`ports`セクションにポートの指定があるか確認する。<br>
+　　もしくは、そのポートが他のプロセスで使用されていないか確認する。<br>
+<br>
+③ ネットワーク設定を確認する：<br>
+<br>
+　　ブリッジ（bridge）、ホスト（host）など、適切なネットワークモードを使用しているか確認する。<br>
+　　例：　正常時の設定<br>
+　　<img src="https://github.com/user-attachments/assets/c2a32408-0eba-4823-b8f0-1c4fe209f06c" alt="complete" width="600" /><br>
+<br>
+④ ブラウザまたはクライアントのURLが正しいか確認する：<br>
+<br>
+　　プロトコル：　`http:`<br>
+　　ドメイン名：　`localhost`<br>
+　　　　　パス：　`/manage/reserve` や `:9090`など<br>
+<br>
 </details>
 <br>
 
@@ -161,7 +207,7 @@ Docker環境を構築・変更・追加する際に、主に編集対象とな�
 - 1つのサービスの実行環境（ベースイメージ、ライブラリ、アプリコード）を定義します。
 - `docker-compose.yml` の `build:` に紐づけて使用されます。
 - アプリケーションの依存パッケージを変更したり、設定ファイルを追加する場合に編集します。
-- 🔁 編集後は、`docker compose build --no-cache <サービス名>`で再ビルドします。
+- 🔁 編集後は、`docker compose build <サービス名>`で再ビルドします。
 
 **編集が必要なケース例：**
 - 使用するPHPバージョンやNode.jsバージョンの変更
