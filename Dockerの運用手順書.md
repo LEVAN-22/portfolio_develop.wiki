@@ -3,13 +3,13 @@
 ここでは、Dockerを利用する際の運用手順について記載します。<br>
 プロジェクトへの参加者は、このガイドラインに従ってDockerを運用してください。<br>
 <br>
-📌 トラブルや項目の追加などが発生した場合は、積極的に更新をお願いします！
+📌 トラブルや項目の追加などが発生した場合は、随時・積極的に更新をお願いします！
 
 ## 1. 環境前提
 
 - OS：Windows (WSL2) / Linux
 - [バックエンド環境構築](https://docs.google.com/presentation/d/14ivMPME3GkslqVF-Bg3fvmO90_QerVaRONz6hrqz8Vo/edit?slide=id.p#slide=id.p) を踏んでいること
-- `docker`コマンドを実行する際は `/KUM_Reserve_API/KUM_Project` ディレクトリに移動すること
+- `docker`コマンドは `/KUM_Reserve_API/KUM_Project`ディレクトリ内で実行すること
 - `.env` ファイルがプロジェクトルートに存在すること
 <br>
 
@@ -17,7 +17,7 @@
 バックエンド側が作ったWebアプリは以下の**管理者画面**のみです。<br>
 `laravelコンテナ`を起動することでアクセスできます。
 
-- 管理者画面（[こちら](http://localhost/manage/reserve)）
+- [管理者画面](http://localhost/manage/reserve)
 <br>
 
 ## 3. Dockerに関するディレクトリ構成
@@ -31,7 +31,8 @@ KUM_Project/
     │   ├── node/
     │   │     └── Dockerfile
     │   └── stubs/  
-    │         └── // 6ファイルの参考テンプレが格納
+    │         └── // 5ファイルの参考テンプレが格納
+    ├── .dockerignore
     ├── .env
     ├── .gitignore
     ├── docker-compose.yml
@@ -109,9 +110,9 @@ docker compose restart
 　　永続化ストレージにアクセスできているか確認する。<br>
 　　使用しているネットワークが正しいか確認する。<br>
 <br>
-⑤ イメージを再ビルドしてみる：　docker-compose build --no-cache<br>
+⑤ イメージを再ビルドしてみる：　docker compose build --no-cache<br>
 <br>
-　　ビルドが完了したらコンテナを起動：　docker-compose up<br>
+　　ビルドが完了したらコンテナを起動：　docker compose up -d<br>
 <br>
 </details>
 
@@ -203,7 +204,7 @@ Docker環境を構築・変更・追加する際に、主に編集対象とな�
 
 💡**補足：**<br>
 `stubs`フォルダには、以下5つの参考用テンプレートが用意されています。<br>
-サービス名： `mailpit` `mariadb` `minio` `mysql` `redis`<br>
+サービス名： `mailpit` `mariadb` `minio` `mysql` `redis`
 - 実装対象のサービスがこれらに含まれている場合は、該当テンプレートをベースにご活用ください。<br>
 - 1から調べて作成するよりも、既存のテンプレートをベースに不要な部分を削除・調整することで、効率的に対応できます。
 
@@ -223,18 +224,18 @@ Docker環境を構築・変更・追加する際に、主に編集対象とな�
 <br>
 
 ## 3. テスト方法
-Docker環境の変更・追加にあたり、全体に影響を及ぼす可能性があるため、念入りに動作テストを行う必要があります。<br>
+Docker環境の変更・追加にあたり、**全体に影響を及ぼす可能性がある場合**、念入りに動作テストを行う必要があります。<br>
 <br>
 
 主に下記2つの機能を使った動作確認をお願いします。
 
-`2025年 5月1日`時点での大機能まとめ：
-1. **バッチ処理**（APIで予約取得、ステータス判定、QRコード生成、メールの送信）
+`2025年 5月7日`時点での大機能まとめ：
+1. **バッチ処理**（APIで予約取得、ステータス判定、ファイル管理、QRコード生成、メールの送信）
 
-2. **管理者画面での操作**（臨時のQRコード生成、ID検索、メールの再送信）
+2. **管理者画面での操作**（QRコード生成、ID検索、メールの再送信）
 <br>
 
-動作テストの例: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)<br><br>
+動作テストの実行例: [PR #321](https://github.com/dreamcareer/KUM_Reserve_API/pull/321)<br><br>
 
 # 参考資料
 
