@@ -9,7 +9,7 @@
 
 - OS：Windows (WSL2) / Linux
 - [バックエンド環境構築](https://docs.google.com/presentation/d/14ivMPME3GkslqVF-Bg3fvmO90_QerVaRONz6hrqz8Vo/edit?slide=id.p#slide=id.p) を踏んでいること
-- `docker`コマンドは `/KUM_Reserve_API/KUM_Project`ディレクトリ内で実行すること
+- `docker`コマンドは `KUM_Reserve_API/KUM_Project`ディレクトリ内で実行すること
 - `.env` ファイルがプロジェクトルートに存在すること
 <br>
 
@@ -224,7 +224,7 @@ Docker環境を構築・変更・追加する際に、主に編集対象とな�
 <br>
 
 ## 3. テスト方法
-Docker環境の変更・追加にあたり、**全体に影響を及ぼす可能性がある場合**、念入りに動作テストを行う必要があります。<br>
+Docker環境の変更・追加にあたり、**全体に影響を及ぼす可能性がある場合は**、念入りに動作テストを行う必要があります。<br>
 <br>
 
 主に下記2つの機能を使った動作確認をお願いします。
