@@ -201,8 +201,9 @@ Docker環境を構築・変更・追加する際に、主に編集対象とな�
 - DBの変更（例：mysql → mariadb）
 <br>
 
-**補足：**<br>
-`stubs`フォルダには、6つの参考用テンプレート「`docker-compose` `mailpit` `mariadb` `minio` `mysql` `redis`」が用意されています：<br>
+💡**補足：**<br>
+`stubs`フォルダには、以下6つの参考用テンプレートが用意されています：<br>
+`docker-compose` `mailpit` `mariadb` `minio` `mysql` `redis`
 <br>
 実装対象のサービスがこれらに含まれている場合は、該当テンプレートをベースにご活用ください。<br>
 1から調べて作成するよりも、既存のテンプレートをベースに不要な部分を削除・調整することで、効率的に対応できます。
